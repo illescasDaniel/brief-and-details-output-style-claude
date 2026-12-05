@@ -24,7 +24,10 @@ Trivial replies (a greeting, a one-line answer, a clarifying question) skip the 
 | T3 Code | A collapsible `<details><summary>Details: what I did</summary>` block written inline in the reply, closed by default. |
 | Terminal, anything else | A plain `## Details: what I did` heading with the text below it, always visible. |
 
-The desktop chat view cannot collapse Markdown and prints raw `<details>` tags as literal text, so the style writes them only in T3 Code, which renders inline HTML. In the desktop app the plain heading is treated as a mistake, not an alternative: the summary is written first and the widget is the last thing in the turn, with nothing after it. The plain heading is used only if the widget call actually fails or the tool is absent, never raw tags.
+The desktop chat view cannot collapse Markdown and prints raw `<details>` tags as literal text, so the style instructs the model to write them only in T3 Code, which renders inline HTML. In the desktop app the plain heading is treated as a mistake, not an alternative: the summary is written first and the widget is the last thing in the turn, with nothing after it. The plain heading is intended as a fallback if the widget call fails or the tool is absent.
+
+> [!NOTE]
+> Depending on the model, this style sometimes produces raw HTML tags in Claude Desktop. The output style probably needs a bit more polish.
 
 ## Quick start
 
